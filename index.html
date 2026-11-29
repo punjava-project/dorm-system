@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ระบบจัดการหอพักนักศึกษา</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EEF2F4;--sf:#fff;--ink:#16303F;--mut:#586E7C;--ln:#D3DDE3;--br:#1D5C73;--bt:#fff;--v:#23775A;--vb:#DDF1E9;--o:#2F5F86;--ob:#DCE8F1;--m:#9A6208;--mb:#FBEACB;--r:#B0362E;--rb:#F9DEDB;--e:#5B6B75;--eb:#E6EAED;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1B22;--sf:#16262F;--ink:#E6EEF2;--mut:#93A8B5;--ln:#2A414E;--br:#5FB3CF;--bt:#0F1B22;--v:#6FD0A7;--vb:#17392E;--o:#8FBDE3;--ob:#1B3347;--m:#EBB760;--mb:#3D2E10;--r:#F08A82;--rb:#43201D;--e:#A5B3BC;--eb:#25343D;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1B22;--sf:#16262F;--ink:#E6EEF2;--mut:#93A8B5;--ln:#2A414E;--br:#5FB3CF;--bt:#0F1B22;--v:#6FD0A7;--vb:#17392E;--o:#8FBDE3;--ob:#1B3347;--m:#EBB760;--mb:#3D2E10;--r:#F08A82;--rb:#43201D;--e:#A5B3BC;--eb:#25343D;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+body{margin:0;min-height:100%;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16px/1.65 Sarabun,"Noto Sans Thai",system-ui,sans-serif}
+h1,.pf{font-family:Prompt,Sarabun,sans-serif;font-weight:600;margin:0}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--br);outline-offset:2px}
+.app{flex:1;display:grid;grid-template-columns:230px minmax(0,1fr)}
+aside{background:var(--sf);border-right:1px solid var(--ln);padding:20px 12px;display:flex;flex-direction:column;gap:4px}
+.brand{padding:0 10px 14px}.brand h1{font-size:19px;line-height:1.4}.brand span{color:var(--mut);font-size:14px}
+nav{display:flex;flex-direction:column;gap:2px}
+nav button{text-align:left;background:none;border:0;border-left:3px solid transparent;padding:8px 12px;border-radius:0 8px 8px 0;cursor:pointer;color:var(--mut)}
+nav button.on{border-left-color:var(--br);background:var(--bg);color:var(--ink);font-weight:600}
+main{padding:28px;max-width:1120px;width:100%;box-sizing:border-box}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.hd h1{font-size:24px}.hd small{display:block;color:var(--mut)}
+.btn{background:var(--br);color:var(--bt);border:0;border-radius:8px;padding:8px 16px;font-weight:600;cursor:pointer}
+.bt{background:none;border:1px solid var(--ln);border-radius:6px;padding:2px 10px;font-size:14px;cursor:pointer}
+.bt.d{color:var(--r)}
+.strip{display:flex;flex-wrap:wrap;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);margin-bottom:20px}
+.strip div{flex:1 1 120px;padding:12px 16px;border-left:3px solid var(--c)}
+.strip b{display:block;font:600 28px/1.2 Prompt,sans-serif}.strip span{color:var(--mut);font-size:14px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.chips button{border:1px solid var(--ln);background:var(--sf);border-radius:999px;padding:3px 14px;cursor:pointer;font-size:15px}
+.chips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ov{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:24px;align-items:start}
+.fl{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;margin-bottom:8px}
+.fl>span{align-self:center;color:var(--mut);font-size:14px}
+.rms{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+.rm{text-align:left;border:1px solid var(--ln);border-left:5px solid var(--c);background:var(--cb);border-radius:6px;padding:6px 10px;cursor:pointer;position:relative;min-width:0}
+.rm b{display:block;font:600 17px/1.4 Prompt,sans-serif}.rm small{display:block;color:var(--mut);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rm.on{outline:2px solid var(--ink)}
+.rm.fx::after{content:"รอซ่อม";position:absolute;top:6px;right:8px;font-size:12px;color:var(--m)}
+.v{--c:var(--v);--cb:var(--vb)}.o{--c:var(--o);--cb:var(--ob)}.m{--c:var(--m);--cb:var(--mb)}.r{--c:var(--r);--cb:var(--rb)}.e{--c:var(--e);--cb:var(--eb)}
+.pill{display:inline-block;padding:0 10px;border-radius:999px;font-size:14px;background:var(--cb);color:var(--c);white-space:nowrap}
+.pnl{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:16px}
+.pnl h2{font:600 18px Prompt,sans-serif;margin:0 0 6px}.pnl h3{font-size:15px;color:var(--mut);margin:14px 0 4px;font-weight:500}
+.pnl ul{margin:0;padding-left:18px}.pnl p{margin:0}
+.tw{overflow-x:auto;background:var(--sf);border:1px solid var(--ln);border-radius:10px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--ln);white-space:nowrap}
+th{color:var(--mut);font-weight:500;font-size:14px}tr:last-child td{border-bottom:0}
+td:last-child{text-align:right}td:last-child>*{margin-left:6px}
+.em{padding:28px;text-align:center;color:var(--mut)}
+dialog{border:0;border-radius:12px;background:var(--sf);color:var(--ink);width:min(440px,92vw);padding:22px}
+dialog::backdrop{background:rgba(8,16,22,.55)}
+dialog h2{margin:0 0 4px;font:600 20px Prompt,sans-serif}
+label{display:block;margin-top:12px;font-size:15px;color:var(--mut)}
+input,select{display:block;width:100%;box-sizing:border-box;margin-top:2px;padding:8px 10px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);color:var(--ink)}
+.act{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
+#ts{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 18px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw}
+#ts.on{opacity:1}
+.app[hidden],.lg[hidden],.chips[hidden]{display:none}
+.lg{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px)}
+.lb{background:var(--br);color:var(--bt);padding:48px;display:flex;flex-direction:column;justify-content:center}
+.lb h1{font-size:34px;line-height:1.35}.lb p{margin:8px 0 0;max-width:34ch}
+.mini{display:grid;grid-template-columns:repeat(4,56px);gap:6px;margin-top:28px}
+.mini i{height:34px;border-left:5px solid var(--c);background:var(--cb);border-radius:4px}
+.lp{padding:48px;display:flex;flex-direction:column;justify-content:center;max-width:420px;width:100%;box-sizing:border-box;margin:0 auto}
+.lp h2{font:600 24px Prompt,sans-serif;margin:0 0 14px}.lp .chips{margin-bottom:4px}
+.err{color:var(--r);min-height:1.6em;margin:8px 0}.hint{color:var(--mut);font-size:14px;margin:14px 0 0}
+.who{padding:12px 10px 0;margin-top:auto;border-top:1px solid var(--ln);font-size:14px}.who b{display:block;font-size:16px}.who button{margin-top:6px}
+.er{fill:var(--sf);stroke:var(--ln)}.er.nw{stroke:var(--br);stroke-width:2.5}.eh{fill:var(--br)}.et{fill:var(--bt);font:600 14px Prompt,sans-serif}.ei{fill:var(--ink);font-size:13px}.ek{fill:var(--mut);font-size:11px}.el{fill:none;stroke:var(--mut);stroke-width:1.3}.en{fill:var(--ink);font-size:12px;font-weight:600}
+pre{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:14px;overflow-x:auto;font-size:13.5px;line-height:1.5}
+@media(max-width:860px){.lg{grid-template-columns:minmax(0,1fr)}.lb{padding:28px 20px}.lb h1{font-size:26px}.lp{padding:28px 20px}.who{border-top:0;margin:0 0 0 auto;padding:0}.app{grid-template-columns:minmax(0,1fr)}aside{flex-direction:row;flex-wrap:wrap;align-items:center;padding:12px;border-right:0;border-bottom:1px solid var(--ln)}nav{flex-direction:row;overflow-x:auto;max-width:100%}nav button{border-left:0;border-bottom:3px solid transparent;border-radius:0;white-space:nowrap}nav button.on{border-bottom-color:var(--br)}main{padding:18px 14px}.ov{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){#ts{transition:none}}
+</style></head><body>
+<div class="lg" id="lg" hidden>
+<div class="lb"><h1>หอพักนักศึกษา</h1><p>จัดการห้องพัก สัญญาเช่า ค่าเช่า และแจ้งซ่อมได้ในที่เดียว</p><div class="mini" id="mini"></div></div>
+<div class="lp">
+<div class="chips" id="tb"><button type="button" data-m="in" class="on">เข้าสู่ระบบ</button><button type="button" data-m="up">สมัครสมาชิก</button></div>
+<form id="lf"><h2>เข้าสู่ระบบ</h2>
+<label>ชื่อผู้ใช้<input name="u" autocomplete="username" required></label>
+<label>รหัสผ่าน<input name="p" type="password" autocomplete="current-password" required></label>
+<p class="err" id="le" role="alert"></p><button class="btn" style="width:100%">เข้าสู่ระบบ</button><p class="hint" id="lh"></p></form>
+<form id="rg" hidden><h2>สมัครสมาชิก</h2>
+<div class="chips" id="rl" hidden><button type="button" data-r="admin">ผู้ดูแลหอพัก (ตั้งค่าครั้งแรก)</button><button type="button" data-r="tenant" class="on">ผู้เช่า (นักศึกษา)</button></div>
+<label>ชื่อ-สกุล<input name="name" autocomplete="name" required></label>
+<div id="rt"><label>รหัสนักศึกษา<input name="code" inputmode="numeric" required></label>
+<label>คณะ<input name="faculty" required></label>
+<label>เบอร์โทร<input name="phone" type="tel" autocomplete="tel" required></label></div>
+<label>ชื่อผู้ใช้ (A-Z, 0-9, _ หรือ . ยาว 4 ตัวขึ้นไป)<input name="u" autocomplete="username" pattern="[A-Za-z0-9_.]{4,30}" required></label>
+<label>รหัสผ่าน (อย่างน้อย 8 ตัวอักษร)<input name="p" type="password" autocomplete="new-password" minlength="8" required></label>
+<label>ยืนยันรหัสผ่าน<input name="p2" type="password" autocomplete="new-password" minlength="8" required></label>
+<p class="err" id="re" role="alert"></p><button class="btn" style="width:100%">สมัครสมาชิก</button></form></div></div>
+<div class="app" hidden>
+<aside><div class="brand"><h1>หอพักนักศึกษา</h1><span>สำหรับเจ้าหน้าที่หอพัก</span></div><nav id="nv"></nav><div class="who" id="who"></div>
+</aside>
+<main id="mn"></main></div>
+<dialog id="dlg"><form id="fm" method="dialog"><h2 id="ft"></h2><div id="ff"></div><div class="act"><button type="button" class="bt" id="cx">ยกเลิก</button><button class="btn">บันทึก</button></div></form></dialog>
+<div id="ts" role="status" aria-live="polite"></div>
+<script>
+const $=s=>document.querySelector(s),KEY='dorm-v2',uid=()=>Math.random().toString(36).slice(2,9),today=()=>new Date().toISOString().slice(0,10);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const blank=()=>({buildings:[],rooms:[],students:[],rentals:[],payments:[],repairs:[],accounts:[]});
+let db=(()=>{try{const s=localStorage.getItem(KEY);if(s)return JSON.parse(s)}catch(e){}return blank()})();
+if(!db.accounts)db.accounts=[];
+let me=(()=>{try{return db.accounts.find(a=>a.id===sessionStorage.getItem('dorm-me'))}catch(e){}})();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}};
+const occ=r=>db.rentals.find(x=>x.room===r.id&&x.status==='ใช้งาน'),fix=r=>db.repairs.some(x=>x.room===r.id&&x.status!=='เสร็จสิ้น');
+const rs=r=>occ(r)?'มีผู้พัก':fix(r)?'ซ่อมบำรุง':'ว่าง';
+const PC={'ว่าง':'v','มีผู้พัก':'o','ซ่อมบำรุง':'m','ใช้งาน':'o','สิ้นสุด':'e','ชำระแล้ว':'v','ค้างชำระ':'r','รอดำเนินการ':'m','กำลังซ่อม':'o','เสร็จสิ้น':'v'};
+const pill=s=>`<span class="pill ${PC[s]||'e'}">${esc(s)}</span>`;
+function lab(e,id){const r=db[e].find(x=>x.id===id);if(!r)return '–';
+ return e==='rooms'?r.number:e==='rentals'?`${lab('students',r.student)} (ห้อง ${r.room})`:r.name}
+const T={
+ buildings:{t:'อาคาร',a:'เพิ่มอาคาร',f:[['name','ชื่ออาคาร','text']]},
+ accounts:{t:'บัญชีผู้ใช้',a:'เพิ่มผู้ดูแล',f:[['name','ชื่อ-สกุล','text'],['username','ชื่อผู้ใช้','text'],['password','รหัสผ่าน (อย่างน้อย 8 ตัวอักษร)','pw'],['role','สิทธิ์','role','h'],['created','สมัครเมื่อ','date','h']],init:()=>({role:'admin',created:today()}),
+  ck:o=>!/^[A-Za-z0-9_.]{4,30}$/.test(o.username)?'ชื่อผู้ใช้ใช้ได้เฉพาะ A-Z, 0-9, _ และ . ยาว 4 ตัวขึ้นไป':db.accounts.some(a=>a.username.toLowerCase()===o.username.toLowerCase())?'ชื่อผู้ใช้นี้ถูกใช้แล้ว':o.password.length<8?'รหัสผ่านต้องมีอย่างน้อย 8 ตัวอักษร':'',
+  pre:async o=>{o.hash=await sha(o.password);delete o.password;o.student=''}},
+ students:{t:'นักศึกษา',a:'เพิ่มนักศึกษา',f:[['code','รหัสนักศึกษา','text'],['name','ชื่อ-สกุล','text'],['faculty','คณะ','text'],['phone','เบอร์โทร','tel']],ck:o=>db.students.some(s=>s.code===o.code)?'รหัสนักศึกษานี้มีในระบบแล้ว':'',
+  },
+ rooms:{t:'ห้องพัก',a:'เพิ่มห้อง',st:rs,fl:['ว่าง','มีผู้พัก','ซ่อมบำรุง'],f:[['building','อาคาร','ref:buildings'],['number','เลขห้อง','text'],['floor','ชั้น','number'],['type','ประเภท','sel:พัดลม,แอร์'],['rent','ค่าเช่า/เดือน','money'],['_s','สถานะ','pill','h']],pre:o=>o.id=o.number},
+ rentals:{t:'สัญญาเช่า',a:'ทำสัญญาใหม่',fl:['ใช้งาน','สิ้นสุด'],f:[['student','นักศึกษา','ref:students'],['room','ห้อง','ref:rooms'],['start','วันเริ่มเช่า','date'],['end','วันสิ้นสุด','date','h'],['status','สถานะ','pill','h']],init:()=>({end:'',status:'ใช้งาน'}),
+  ck:o=>db.rentals.some(r=>r.room===o.room&&r.status==='ใช้งาน')?'ห้องนี้มีผู้เช่าอยู่แล้ว ให้สิ้นสุดสัญญาเดิมก่อน':db.rentals.some(r=>r.student===o.student&&r.status==='ใช้งาน')?'นักศึกษาคนนี้มีสัญญาเช่าที่ใช้งานอยู่แล้ว':''},
+ payments:{t:'ค่าเช่า',a:'บันทึกค่าเช่า',fl:['ค้างชำระ','ชำระแล้ว'],f:[['rental','สัญญาเช่า','ref:rentals'],['month','ประจำเดือน','month'],['amount','จำนวนเงิน','money','o'],['status','สถานะ','sel:ค้างชำระ,ชำระแล้ว'],['paid','วันที่ชำระ','date','h']],
+  pre:o=>{const r=db.rentals.find(x=>x.id===o.rental);if(o.amount==='')o.amount=db.rooms.find(x=>x.id===r.room).rent;o.paid=o.status==='ชำระแล้ว'?today():''}},
+ repairs:{t:'แจ้งซ่อม',a:'แจ้งซ่อมใหม่',fl:['รอดำเนินการ','กำลังซ่อม','เสร็จสิ้น'],f:[['room','ห้อง','ref:rooms'],['issue','อาการ/ปัญหา','text'],['date','วันที่แจ้ง','date'],['status','สถานะ','pill','h']],init:()=>({status:'รอดำเนินการ'})}};
+const A={rentals:r=>r.status==='ใช้งาน'&&['สิ้นสุดสัญญา',()=>{r.status='สิ้นสุด';r.end=today()}],
+ payments:r=>r.status==='ค้างชำระ'&&['รับชำระ',()=>{r.status='ชำระแล้ว';r.paid=today()}],
+ repairs:r=>({'รอดำเนินการ':['เริ่มซ่อม',()=>r.status='กำลังซ่อม'],'กำลังซ่อม':['ซ่อมเสร็จ',()=>r.status='เสร็จสิ้น']})[r.status]};
+const used=(e,id)=>({students:()=>db.rentals.some(r=>r.student===id),rooms:()=>db.rentals.some(r=>r.room===id)||db.repairs.some(r=>r.room===id),rentals:()=>db.payments.some(p=>p.rental===id),buildings:()=>db.rooms.some(r=>r.building===id),accounts:()=>id===me.id||(db.accounts.find(a=>a.id===id)?.role==='admin'&&db.accounts.filter(a=>a.role==='admin').length<2)})[e]?.();
+const NAV=[['ov','ภาพรวมห้องพัก'],['students','นักศึกษา'],['buildings','อาคาร'],['rooms','ห้องพัก'],['rentals','สัญญาเช่า'],['payments','ค่าเช่า'],['repairs','แจ้งซ่อม'],['accounts','บัญชีผู้ใช้'],['erd','ERD ฐานข้อมูล']];
+const NT=[['rentals','สัญญาเช่าของฉัน'],['payments','ค่าเช่าของฉัน'],['repairs','แจ้งซ่อม']];
+let view='ov',bld='bA',sel=null,flt={};
+const dt=v=>v?new Date(v).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit'}):'–';
+function disp(ty,v){
+ if(ty.startsWith('ref:'))return esc(lab(ty.slice(4),v));
+ if(ty==='money')return Number(v).toLocaleString('th-TH')+' บาท';
+ if(ty==='date')return dt(v);
+ if(ty==='month')return new Date(v+'-01').toLocaleDateString('th-TH',{month:'long',year:'numeric'});
+ if(ty==='role')return `<span class="pill e">${RN[v]||''}</span>`;
+ return ty==='pill'?pill(v):esc(v)}
+function vOv(){
+ const c={'ว่าง':0,'มีผู้พัก':0,'ซ่อมบำรุง':0};db.rooms.forEach(r=>c[rs(r)]++);
+ const due=db.payments.filter(p=>p.status==='ค้างชำระ').length,rooms=db.rooms.filter(r=>r.building===bld),fls=[...new Set(rooms.map(r=>r.floor))].sort((a,b)=>b-a);
+ const tile=r=>{const s=rs(r),o=occ(r);return `<button class="rm ${PC[s]} ${o&&fix(r)?'fx':''} ${sel===r.id?'on':''}" data-room="${r.id}"><b>${esc(r.number)}</b><small>${o?esc(lab('students',o.student)):s}</small></button>`};
+ const R=db.rooms.find(x=>x.id===sel);let p='<div class="pnl"><div class="em">เลือกห้องในแผนผังเพื่อดูผู้พักและประวัติการเช่า</div></div>';
+ if(R){const o=occ(R),h=db.rentals.filter(x=>x.room===R.id).sort((a,b)=>b.start.localeCompare(a.start)),fx=db.repairs.filter(x=>x.room===R.id&&x.status!=='เสร็จสิ้น');
+  p=`<div class="pnl"><h2>ห้อง ${esc(R.number)}</h2><p>ชั้น ${R.floor}, ห้อง${esc(R.type)}, ${Number(R.rent).toLocaleString('th-TH')} บาท/เดือน</p><p>${pill(rs(R))}</p>
+  <h3>ผู้พักปัจจุบัน</h3><p>${o?esc(lab('students',o.student))+' ตั้งแต่ '+dt(o.start):'ไม่มีผู้พัก'}</p>
+  <h3>ประวัติการเช่า</h3><ul>${h.map(x=>`<li>${esc(lab('students',x.student))}: ${dt(x.start)} ถึง ${x.end?dt(x.end):'ปัจจุบัน'}</li>`).join('')||'<li>ยังไม่มีประวัติ</li>'}</ul>
+  <h3>งานซ่อมที่ยังค้าง</h3><ul>${fx.map(x=>`<li>${esc(x.issue)} ${pill(x.status)}</li>`).join('')||'<li>ไม่มี</li>'}</ul></div>`}
+ return `<div class="hd"><h1>ภาพรวมห้องพัก<small>${new Date().toLocaleDateString('th-TH',{dateStyle:'long'})}</small></h1></div>
+ <div class="strip"><div class="v"><b>${c['ว่าง']}</b><span>ห้องว่าง</span></div><div class="o"><b>${c['มีผู้พัก']}</b><span>มีผู้พัก</span></div><div class="m"><b>${c['ซ่อมบำรุง']}</b><span>ซ่อมบำรุง</span></div><div class="r"><b>${due}</b><span>ค่าเช่าค้างชำระ</span></div></div>
+ <div class="chips">${db.buildings.map(b=>`<button class="${b.id===bld?'on':''}" data-b="${b.id}">${esc(b.name)}</button>`).join('')}</div>
+ <div class="ov"><div>${fls.map(f=>`<div class="fl"><span>ชั้น ${f}</span><div class="rms">${rooms.filter(r=>r.floor===f).sort((a,b)=>a.number.localeCompare(b.number)).map(tile).join('')}</div></div>`).join('')||'<div class="tw"><div class="em">ยังไม่มีห้องพัก เพิ่มอาคารและห้องพักได้จากเมนู “อาคาร” และ “ห้องพัก”</div></div>'}</div>${p}</div>`}
+function vT(e){
+ const t=T[e],st=t.st||(r=>r.status);let rows=db[e].slice();
+ if(e==='rentals')rows.sort((a,b)=>(a.status==='ใช้งาน'?0:1)-(b.status==='ใช้งาน'?0:1)||b.start.localeCompare(a.start));
+ if(e==='payments')rows.sort((a,b)=>b.month.localeCompare(a.month));
+ if(e==='repairs')rows.sort((a,b)=>b.date.localeCompare(a.date));
+ const tn=me.role==='tenant';if(tn)rows=rows.filter(r=>mine(e,r));if(flt[e])rows=rows.filter(r=>st(r)===flt[e]);
+ const ch=t.fl?`<div class="chips">${['',...t.fl].map(s=>`<button class="${(flt[e]||'')===s?'on':''}" data-f="${s}">${s||'ทั้งหมด'}</button>`).join('')}</div>`:'';
+ const body=rows.length?`<div class="tw"><table><thead><tr>${t.f.filter(f=>f[2]!=='pw').map(f=>`<th>${f[1]}</th>`).join('')}<th></th></tr></thead><tbody>${rows.map(r=>{const a=tn?null:A[e]?.(r);
+  return `<tr>${t.f.filter(f=>f[2]!=='pw').map(f=>`<td>${f[0]==='_s'?pill(st(r)):disp(f[2].startsWith('sel')?'text':f[2],r[f[0]])}</td>`).join('')}<td>${a?`<button class="bt" data-act="${r.id}">${a[0]}</button>`:''}${tn?'':`<button class="bt d" data-del="${r.id}">ลบ</button>`}</td></tr>`}).join('')}</tbody></table></div>`
+  :`<div class="tw"><div class="em">ยังไม่มีรายการ${tn&&e!=='repairs'?'':` กด “${t.a}” เพื่อเริ่มต้น`}</div></div>`;
+ return `<div class="hd"><h1>${t.t}</h1>${tn&&e!=='repairs'?'':`<button class="btn" data-add="1">${t.a}</button>`}</div>${ch}${body}`}
+const mine=(e,r)=>e==='rentals'?r.student===me.student:e==='payments'?db.rentals.some(x=>x.id===r.rental&&x.student===me.student):db.rentals.some(x=>x.room===r.room&&x.student===me.student);
+const ER=[{n:'buildings',x:30,y:16,c:[['building_id','PK'],['name']]},{n:'rooms',x:270,y:16,c:[['room_id','PK'],['building_id','FK'],['room_no'],['floor'],['room_type'],['monthly_rent']]},{n:'repairs',x:510,y:16,c:[['repair_id','PK'],['room_id','FK'],['issue'],['reported_date'],['status']]},{n:'students',x:30,y:230,c:[['student_id','PK'],['student_code'],['full_name'],['faculty'],['phone']]},{n:'rentals',x:270,y:230,c:[['rental_id','PK'],['student_id','FK'],['room_id','FK'],['start_date'],['end_date'],['status']]},{n:'payments',x:510,y:230,c:[['payment_id','PK'],['rental_id','FK'],['pay_month'],['amount'],['status'],['paid_date']]},{n:'user_accounts',x:30,y:440,nw:1,c:[['account_id','PK'],['username','UQ'],['password_hash'],['full_name'],['role'],['student_id','FK'],['created_at']]}];
+const RL=[['rooms',1,'buildings',255],['repairs',1,'rooms',497],['rentals',1,'students',255],['rentals',2,'rooms',487],['payments',1,'rentals',497],['user_accounts',5,'students',16,'1']];
+function vErd(){
+ const W=210,G=n=>ER.find(t=>t.n===n),Y=(t,i)=>t.y+28+22*i+11;
+ const L=RL.map(([f,i,p,m,k])=>{const a=G(f),b=G(p),y1=Y(a,i),y2=Y(b,0);let x1,x2;
+  if(a.x===b.x){x1=x2=m>a.x?a.x+W:a.x}else if(a.x>b.x){x1=a.x;x2=b.x+W}else{x1=a.x+W;x2=b.x}
+  const s1=m>x1?1:-1,s2=m>x2?1:-1;
+  return `<path class="el" d="M${x1} ${y1}H${m}V${y2}H${x2}"/><text class="en" x="${x1+6*s1}" y="${y1-4}" text-anchor="${s1>0?'start':'end'}">${k||'N'}</text><text class="en" x="${x2+6*s2}" y="${y2-4}" text-anchor="${s2>0?'start':'end'}">1</text>`}).join('');
+ const B=ER.map(t=>`<g><rect class="er${t.nw?' nw':''}" x="${t.x}" y="${t.y}" width="${W}" height="${28+22*t.c.length}"/><rect class="eh" x="${t.x}" y="${t.y}" width="${W}" height="28"/><text class="et" x="${t.x+12}" y="${t.y+19}">${t.n}${t.nw?' (ใหม่)':''}</text>${t.c.map((c,i)=>`<text class="ei" x="${t.x+12}" y="${Y(t,i)+4}">${c[0]}</text><text class="ek" x="${t.x+W-10}" y="${Y(t,i)+4}" text-anchor="end">${c[1]||''}</text>`).join('')}</g>`).join('');
+ return `<div class="hd"><h1>ERD ฐานข้อมูล<small>ตารางใหม่ user_accounts อยู่ท้ายสุดของแผนภาพ (กรอบหนา) N คือหลายรายการ 1 คือหนึ่งรายการ</small></h1></div>
+ <div class="tw"><svg viewBox="0 0 750 650" style="min-width:640px;width:100%;display:block" role="img" aria-label="แผนภาพ ERD ของระบบหอพัก">${L}${B}</svg></div>
+ <div class="hd" style="margin-top:22px"><h1 style="font-size:18px">คำสั่ง MySQL สำหรับตารางใหม่</h1></div>
+<pre>CREATE TABLE user_accounts (
+  account_id    INT AUTO_INCREMENT PRIMARY KEY,
+  username      VARCHAR(50)  NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  full_name     VARCHAR(100) NOT NULL,
+  role          ENUM('admin','tenant') NOT NULL,
+  student_id    INT NULL UNIQUE,
+  created_at    DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_account_student
+    FOREIGN KEY (student_id) REFERENCES students(student_id)
+);</pre>`}
+const RN={admin:'ผู้ดูแล',tenant:'ผู้เช่า'};
+let rr='tenant';
+const noAdmin=()=>!db.accounts.some(a=>a.role==='admin');
+async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function setRole(r){rr=r;document.querySelectorAll('#rl button').forEach(b=>b.classList.toggle('on',b.dataset.r===r));$('#rt').hidden=r==='admin';$('#rt').querySelectorAll('input').forEach(i=>i.disabled=r==='admin')}
+function mode(m){$('#lf').hidden=m!=='in';$('#rg').hidden=m!=='up';$('#le').textContent=$('#re').textContent='';
+ document.querySelectorAll('#tb button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
+ $('#lh').textContent=noAdmin()?'ระบบยังไม่มีผู้ดูแล เลือก “สมัครสมาชิก” แล้วตั้งค่าผู้ดูแลคนแรก':'';
+ $('#rl').hidden=!noAdmin();setRole(noAdmin()?rr:'tenant')}
+$('#mini').innerHTML=[...'ovvomovvoovm'].map(k=>`<i class="${k}"></i>`).join('');
+$('#tb').onclick=e=>{const b=e.target.closest('button');if(b)mode(b.dataset.m)};
+$('#rl').onclick=e=>{const b=e.target.closest('button');if(b)setRole(b.dataset.r)};
+function enter(a){me=a;try{sessionStorage.setItem('dorm-me',a.id)}catch(e){}view=a.role==='admin'?'ov':'rentals';start()}
+$('#lf').addEventListener('submit',async ev=>{ev.preventDefault();const f=new FormData(ev.target);let h='';try{h=await sha(f.get('p'))}catch(e){}
+ const a=db.accounts.find(x=>x.username.toLowerCase()===f.get('u').trim().toLowerCase()&&x.hash===h);
+ if(!a){$('#le').textContent='ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง';return}ev.target.reset();enter(a)});
+$('#rg').addEventListener('submit',async ev=>{ev.preventDefault();const f=Object.fromEntries(new FormData(ev.target)),E=m=>{$('#re').textContent=m},u=f.u.trim(),adm=noAdmin()&&rr==='admin';
+ if(f.p!==f.p2)return E('รหัสผ่านและการยืนยันรหัสผ่านไม่ตรงกัน');
+ if(db.accounts.some(a=>a.username.toLowerCase()===u.toLowerCase()))return E('ชื่อผู้ใช้นี้ถูกใช้แล้ว');
+ let h;try{h=await sha(f.p)}catch(x){return E('เบราว์เซอร์นี้ไม่รองรับการเข้ารหัสรหัสผ่าน')}
+ const acc={id:uid(),username:u,hash:h,name:f.name.trim(),role:adm?'admin':'tenant',student:'',created:today()};
+ if(!adm){const code=f.code.trim();let s=db.students.find(x=>x.code===code);
+  if(s){if(db.accounts.some(a=>a.student===s.id))return E('รหัสนักศึกษานี้มีบัญชีอยู่แล้ว');
+   if(s.name.replace(/\s+/g,'')!==acc.name.replace(/\s+/g,''))return E('ชื่อ-สกุลไม่ตรงกับข้อมูลทะเบียนนักศึกษา')}
+  else{s={id:uid(),code,name:acc.name,faculty:f.faculty.trim(),phone:f.phone.trim()};db.students.push(s)}
+  acc.student=s.id}
+ db.accounts.push(acc);save();ev.target.reset();enter(acc)});
+$('#who').onclick=e=>{if(e.target.id==='lo'){me=null;try{sessionStorage.removeItem('dorm-me')}catch(x){}start()}};
+function start(){
+ $('#lg').hidden=!!me;$('.app').hidden=!me;if(!me){mode('in');return}
+ $('#who').innerHTML=`<b>${esc(me.name)}</b><span class="pill e">${RN[me.role]}</span><br><button class="bt" id="lo">ออกจากระบบ</button>`;render()}
+function render(){if(!me)return;if(!db.buildings.some(b=>b.id===bld))bld=db.buildings[0]?.id;
+ $('#nv').innerHTML=(me.role==='admin'?NAV:NT).map(n=>`<button data-v="${n[0]}" class="${n[0]===view?'on':''}">${n[1]}</button>`).join('');
+ $('#mn').innerHTML=view==='ov'?vOv():view==='erd'?vErd():vT(view)}
+let ts;function toast(m){const t=$('#ts');t.textContent=m;t.classList.add('on');clearTimeout(ts);ts=setTimeout(()=>t.classList.remove('on'),2800)}
+function inp([k,l,ty,m]){
+ const q=m==='o'?'':'required',n=`name="${k}"`;
+ if(ty.startsWith('ref:')){const e=ty.slice(4);let L=db[e];if(e==='rentals')L=L.filter(r=>r.status==='ใช้งาน');if(e==='rooms'&&me.role==='tenant')L=L.filter(r=>db.rentals.some(x=>x.room===r.id&&x.student===me.student&&x.status==='ใช้งาน'));
+  return `<select ${n} ${q}><option value="">เลือก…</option>${L.map(r=>`<option value="${r.id}">${esc(lab(e,r.id))}</option>`).join('')}</select>`}
+ if(ty.startsWith('sel:'))return `<select ${n} ${q}>${ty.slice(4).split(',').map(o=>`<option>${o}</option>`).join('')}</select>`;
+ const type={pw:'password',text:'text',tel:'tel',number:'number',money:'number',date:'date',month:'month'}[ty],v=ty==='date'?today():ty==='month'?today().slice(0,7):'';
+ return `<input ${n} type="${type}" value="${v}" ${q} ${type==='number'?'min="0"':''}>`}
+$('#fm').addEventListener('submit',async ev=>{ev.preventDefault();const t=T[view],o={id:uid(),...(t.init?.()||{}),...Object.fromEntries(new FormData(ev.target))};
+ t.f.forEach(f=>{if((f[2]==='number'||f[2]==='money')&&o[f[0]]!==''&&o[f[0]]!==undefined)o[f[0]]=Number(o[f[0]])});
+ const err=t.ck?.(o);if(err){toast(err);return}
+ await t.pre?.(o);if(view==='rooms'&&db.rooms.some(r=>r.id===o.id)){toast('มีเลขห้องนี้แล้ว');return}
+ db[view].push(o);save();$('#dlg').close();render();toast('บันทึกแล้ว')});
+$('#cx').onclick=()=>$('#dlg').close();
+document.addEventListener('click',ev=>{const g=a=>ev.target.closest(`[${a}]`);let x;
+ if(x=g('data-v')){view=x.dataset.v;render();return}
+ if(x=g('data-room')){sel=x.dataset.room;render();return}
+ if(x=g('data-b')){bld=x.dataset.b;sel=null;render();return}
+ if(x=g('data-f')){flt[view]=x.dataset.f;render();return}
+ if(g('data-add')){const t=T[view];$('#ft').textContent=t.a;$('#ff').innerHTML=t.f.filter(f=>f[3]!=='h').map(f=>`<label>${f[1]}${inp(f)}</label>`).join('');$('#dlg').showModal();return}
+ if(x=g('data-act')){const r=db[view].find(r=>r.id===x.dataset.act),a=A[view](r);a[1]();save();render();toast('อัปเดตสถานะแล้ว');return}
+ if(x=g('data-del')){const id=x.dataset.del;
+  if(used(view,id)){toast('ลบไม่ได้ เพราะรายการนี้ยังถูกใช้งานอยู่');return}
+  if(!x.dataset.arm){x.dataset.arm=1;x.textContent='ยืนยันลบ';return}
+  db[view]=db[view].filter(r=>r.id!==id);if(view==='students')db.accounts=db.accounts.filter(a=>a.student!==id);save();render();toast('ลบแล้ว')}});
+render();
+start();
+</script></body></html>
